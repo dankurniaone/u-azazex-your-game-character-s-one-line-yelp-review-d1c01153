@@ -1,24 +1,26 @@
-"""Write one Yelp-style review from a game character to the entry file."""
+#!/usr/bin/env python3
+"""One-line Yelp review by a game character, reviewing the player.
 
-from pathlib import Path
+Round 2: the cutscene skipper. He had no time for a funeral,
+but twenty minutes for soup lore.
+"""
+
+import os
 
 LINE = (
-    "★★☆☆☆ Archmage here: I studied 14 years to master Fireball, yet he solves "
-    "every locked door, dragon, and royal wedding with the same wooden spoon. "
-    'He calls it "the build."'
+    "★☆☆☆☆ Skipped my mother's funeral cutscene, then spent 20 minutes "
+    "reading a lore book about soup. I have questions he will never hear, "
+    "because he skipped those too."
 )
-
-assert 1 <= len(LINE) <= 199
 
 
 def main() -> None:
-    try:
-        out_dir = Path("/output")
-        out_dir.mkdir(parents=True, exist_ok=True)
-    except OSError:
-        out_dir = Path("output")
-        out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    # Gate: UTF-8 text of 1 to 199 characters, not only white space.
+    assert 1 <= len(LINE) <= 199 and LINE.strip(), len(LINE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
